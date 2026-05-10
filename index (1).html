@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High-Converting Landing Pages | Digital Agency</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #191c1e;
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            background-color: #ffffff;
+            padding: 80px 0 128px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .hero-badge {
+            background-color: #d6e3ff;
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            width: fit-content;
+        }
+
+        .hero-badge span {
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #004e99;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #191c1e;
+        }
+
+        .hero h1 .highlight {
+            color: #004e99;
+        }
+
+        .hero-description {
+            font-size: 16px;
+            color: #414752;
+            line-height: 1.625;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background-color: #006c4a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #005a3d;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(0,0,0,0.15);
+        }
+
+        .btn-secondary {
+            background-color: #e6e8ea;
+            color: #191c1e;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d9dce0;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            background-color: #eceef0;
+            border-radius: 12px;
+            height: 592px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-stat {
+            position: absolute;
+            bottom: -24px;
+            left: -24px;
+            background-color: white;
+            border: 1px solid #e0e3e5;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+        }
+
+        .hero-stat-content {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .hero-stat-icon {
+            width: 48px;
+            height: 48px;
+            background-color: #82f5c1;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-stat-text h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #191c1e;
+            margin-bottom: 4px;
+        }
+
+        .hero-stat-text p {
+            font-size: 12px;
+            color: #414752;
+        }
+
+        /* ============ FORM SECTION ============ */
+        .form-section {
+            background-color: #ffffff;
+            padding: 120px 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .form-left h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #191c1e;
+        }
+
+        .form-left > p {
+            font-size: 16px;
+            color: #414752;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .form-checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding-top: 8px;
+            padding-bottom: 16px;
+        }
+
+        .checklist-item {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .checklist-item img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .checklist-item span {
+            font-size: 16px;
+            color: #191c1e;
+        }
+
+        .form-card {
+            background-color: white;
+            border: 1px solid #eceef0;
+            border-radius: 16px;
+            padding: 49px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+
+        .form-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #191c1e;
+        }
+
+        .form-card > p {
+            font-size: 16px;
+            color: #414752;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #414752;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 13px;
+            border: 1px solid #e0e3e5;
+            border-radius: 8px;
+            background-color: #f2f4f6;
+            font-size: 16px;
+            color: #191c1e;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input::placeholder {
+            color: #6b7280;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #004e99;
+            background-color: #ffffff;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            background-color: #006c4a;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+        }
+
+        .form-submit:hover {
+            background-color: #005a3d;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .form-submit:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+
+        .form-message.success {
+            background-color: #d1fae5;
+            color: #065f46;
+            display: block;
+        }
+
+        .form-message.error {
+            background-color: #fee2e2;
+            color: #991b1b;
+            display: block;
+        }
+
+        /* ============ ACHIEVEMENTS SECTION ============ */
+        .achievements {
+            background-color: #f7f9fb;
+            padding: 120px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: #004e99;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #191c1e;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+        }
+
+        .bento-card-lg {
+            grid-column: span 3;
+            background-color: white;
+            border: 1px solid #c1c6d4;
+            border-radius: 12px;
+            padding: 33px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+        }
+
+        .bento-card-md {
+            grid-column: span 3;
+            background-color: white;
+            border: 1px solid #c1c6d4;
+            border-radius: 12px;
+            padding: 33px;
+            padding-bottom: 59px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+        }
+
+        .bento-card-sm {
+            grid-column: span 2;
+            background-color: white;
+            border: 1px solid #c1c6d4;
+            border-radius: 12px;
+            padding: 33px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+        }
+
+        .bento-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .bento-icon.blue {
+            background-color: #d6e3ff;
+        }
+
+        .bento-icon.green {
+            background-color: #82f5c1;
+        }
+
+        .bento-icon.gray {
+            background-color: #eceef0;
+        }
+
+        .bento-icon img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .bento-card-lg h4,
+        .bento-card-md h4,
+        .bento-card-sm h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #191c1e;
+        }
+
+        .bento-card-sm h4 {
+            text-align: center;
+        }
+
+        .bento-card-lg p,
+        .bento-card-md p,
+        .bento-card-sm p {
+            font-size: 16px;
+            color: #414752;
+            line-height: 1.625;
+        }
+
+        .bento-card-sm p {
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* ============ TESTIMONIALS SECTION ============ */
+        .testimonials {
+            background-color: #f2f4f6;
+            padding: 120px 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .review-card {
+            background-color: white;
+            border: 1px solid #c1c6d4;
+            border-radius: 12px;
+            padding: 33px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .review-stars img {
+            width: 20px;
+            height: 19px;
+        }
+
+        .review-text {
+            font-size: 16px;
+            font-style: italic;
+            color: #191c1e;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .review-author {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 9999px;
+            background-color: #e0e3e5;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .review-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .review-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #191c1e;
+            margin-bottom: 4px;
+        }
+
+        .review-info p {
+            font-size: 12px;
+            color: #414752;
+        }
+
+        /* ============ FAQ SECTION ============ */
+        .faq {
+            background-color: #f7f9fb;
+            padding: 120px 240px;
+        }
+
+        .faq .container {
+            max-width: 800px;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .faq-header h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #191c1e;
+        }
+
+        .faq-header p {
+            font-size: 16px;
+            color: #414752;
+        }
+
+        .faq-items {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background-color: white;
+            border: 1px solid #c1c6d4;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 24px;
+            background-color: white;
+            border: none;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 600;
+            color: #191c1e;
+            font-family: inherit;
+        }
+
+        .faq-question:hover {
+            background-color: #f7f9fb;
+        }
+
+        .faq-toggle {
+            width: 12px;
+            height: 7.4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-toggle img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer-content {
+            padding: 0 24px 24px;
+            border-top: 1px solid #c1c6d4;
+            font-size: 16px;
+            color: #414752;
+            line-height: 1.5;
+        }
+
+        /* ============ FREE AUDIT SECTION ============ */
+        .free-audit {
+            background: linear-gradient(135deg, #0a66c2 0%, #004e99 100%);
+            margin: 0 24px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+
+        .audit-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 460px;
+        }
+
+        .audit-left {
+            padding: 64px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            justify-content: flex-start;
+        }
+
+        .audit-left h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .audit-left > p {
+            font-size: 16px;
+            color: #dbe6ff;
+            line-height: 1.5;
+        }
+
+        .audit-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            padding-top: 8px;
+            padding-bottom: 16px;
+        }
+
+        .audit-feature {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            height: 24px;
+        }
+
+        .audit-feature img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .audit-feature span {
+            font-size: 16px;
+            color: white;
+        }
+
+        .btn-audit {
+            background-color: #006c4a;
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: fit-content;
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-audit:hover {
+            background-color: #005a3d;
+            transform: translateY(-2px);
+        }
+
+        .audit-right {
+            background-color: rgba(0,78,153,0.2);
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="rgba(10,102,194,0.1)" width="1200" height="600"/><line x1="0" y1="300" x2="1200" y2="300" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><line x1="600" y1="0" x2="600" y2="600" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></svg>');
+            mix-blend-mode: multiply;
+            position: relative;
+        }
+
+        /* ============ RESPONSIVE DESIGN ============ */
+        @media (max-width: 1024px) {
+            .hero-content,
+            .form-grid,
+            .audit-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .hero-image {
+                height: 400px;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .bento-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .bento-card-lg,
+            .bento-card-md {
+                grid-column: span 3;
+            }
+
+            .bento-card-sm {
+                grid-column: span 3;
+            }
+
+            .faq {
+                padding: 120px 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .form-section,
+            .achievements,
+            .testimonials {
+                padding: 80px 0;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-card-lg,
+            .bento-card-md,
+            .bento-card-sm {
+                grid-column: span 1;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .form-card {
+                padding: 32px;
+            }
+
+            .audit-left {
+                padding: 40px;
+            }
+
+            .audit-features {
+                grid-template-columns: 1fr;
+            }
+
+            .faq {
+                padding: 80px 0;
+            }
+
+            .hero-stat {
+                bottom: auto;
+                top: -40px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .form-card {
+                padding: 24px;
+            }
+
+            .btn {
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+
+            .form-submit {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <span>Leading Digital Agency</span>
+                    </div>
+                    <h1>Grow Your Business with a <span class="highlight">High-Converting</span> Landing Page</h1>
+                    <p class="hero-description">We help businesses create modern and attractive landing pages that bring more leads, calls, and sales. Simple design. Fast loading. Mobile friendly.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">Get a Free Consultation Today</button>
+                        <button class="btn btn-secondary">Book a Free Call</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://www.figma.com/api/mcp/asset/37dbe46b-6cd8-4308-b8e5-c5dd16b9ed44" alt="Dashboard Preview">
+                    <div class="hero-stat">
+                        <div class="hero-stat-content">
+                            <div class="hero-stat-icon">
+                                <img src="https://www.figma.com/api/mcp/asset/a1ec6d84-d560-45bc-b89a-7bd5802888c5" alt="">
+                            </div>
+                            <div class="hero-stat-text">
+                                <h3>+145%</h3>
+                                <p>Conversion Rate Increase</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FORM SECTION ============ -->
+    <section class="form-section">
+        <div class="container">
+            <div class="form-grid">
+                <div class="form-left">
+                    <h2>Ready to Transform Your Online Presence?</h2>
+                    <p>Join the ranks of successful businesses that leverage our strategic landing page systems to dominate their market niches.</p>
+                    <div class="form-checklist">
+                        <div class="checklist-item">
+                            <img src="https://www.figma.com/api/mcp/asset/890b9ed0-2751-43c0-a09c-5b537133c1c9" alt="">
+                            <span>Expert UI/UX Analysis included</span>
+                        </div>
+                        <div class="checklist-item">
+                            <img src="https://www.figma.com/api/mcp/asset/890b9ed0-2751-43c0-a09c-5b537133c1c9" alt="">
+                            <span>A/B Testing setup for peak performance</span>
+                        </div>
+                        <div class="checklist-item">
+                            <img src="https://www.figma.com/api/mcp/asset/890b9ed0-2751-43c0-a09c-5b537133c1c9" alt="">
+                            <span>Dedicated project manager</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-card">
+                    <h3>Let's Build Your Landing Page</h3>
+                    <p>Fill out the form and we will contact you soon.</p>
+                    <form id="leadForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="john@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required>
+                        </div>
+                        <button type="submit" class="form-submit" id="submitBtn">Get Free Quote</button>
+                        <div class="form-message" id="formMessage"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS SECTION ============ -->
+    <section class="achievements">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Proven Excellence</div>
+                <h2 class="section-title">Our Achievements</h2>
+            </div>
+            <div class="bento-grid">
+                <div class="bento-card-lg">
+                    <div class="bento-icon blue">
+                        <img src="https://www.figma.com/api/mcp/asset/e7351a6d-5907-43bc-bb6c-ca0d1d15557e" alt="">
+                    </div>
+                    <h4>50+ Landing Pages Designed</h4>
+                    <p>We have successfully launched over 50 high-performing landing pages across diverse industries, focusing on aesthetic brilliance and conversion science.</p>
+                </div>
+                <div class="bento-card-md">
+                    <div class="bento-icon green">
+                        <img src="https://www.figma.com/api/mcp/asset/edacec72-2189-44ef-a9fd-06e796927ee9" alt="">
+                    </div>
+                    <h4>Helped Businesses Increase Leads</h4>
+                    <p>Our strategic approach consistently drives qualified leads and lowers acquisition costs for enterprise-level clients.</p>
+                </div>
+                <div class="bento-card-sm">
+                    <div class="bento-icon gray" style="margin: 0 auto 16px;">
+                        <img src="https://www.figma.com/api/mcp/asset/17c992b7-3563-475e-897f-564cc342af0f" alt="">
+                    </div>
+                    <h4>Mobile Responsive Designs</h4>
+                    <p>Flawless experience across all devices.</p>
+                </div>
+                <div class="bento-card-sm">
+                    <div class="bento-icon gray" style="margin: 0 auto 16px;">
+                        <img src="https://www.figma.com/api/mcp/asset/e60761ed-8e7c-4036-8774-fb11a7443ea9" alt="">
+                    </div>
+                    <h4>Fast Delivery & Support</h4>
+                    <p>Quick turnaround without quality loss.</p>
+                </div>
+                <div class="bento-card-sm">
+                    <div class="bento-icon gray" style="margin: 0 auto 16px;">
+                        <img src="https://www.figma.com/api/mcp/asset/82919afd-5de5-4622-9852-4578cc3de289" alt="">
+                    </div>
+                    <h4>Simple and Clean UI/UX</h4>
+                    <p>Intuitive layouts that convert users.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS SECTION ============ -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Client Testimonials</div>
+                <h2 class="section-title">What Professionals Say</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars">
+                            <img src="https://www.figma.com/api/mcp/asset/a596690a-d9ca-4c03-a138-b3ae01c94a3b" alt="">
+                            <img src="https://www.figma.com/api/mcp/asset/a596690a-d9ca-4c03-a138-b3ae01c94a3b" alt="">
+                            <img src="https://www.figma.com/api/mcp/asset/a596690a-d9ca-4c03-a138-b3ae01c94a3b" alt="">
+                            <img src="https://www.figma.com/api/mcp/asset/a596690a-d9ca-4c03-a138-b3ae01c94a3b" alt="">
+                            <img src="https://www.figma.com/api/mcp/asset/a596690a-d9ca-4c03-a138-b3ae01c94a3b" alt="">
+                        </div>
+                        <p class="review-text">"Extremely professional work. They took our vague ideas and turned them into a high-converting machine that paid for itself within weeks."</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">
+                            <img src="https://www.figma.com/api/mcp/asset/511aacd6-1b2f-487f-a34f-f74a6f2b589f" alt="">
+                        </div>
+                        <div class="review-info">
+                            <h4>Marcus Chen</h4>
+                            <p>CEO, TechFlow Inc.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars">
+                            <img src="https://www.figma.com/api/mcp/asset/a596690a-d9ca-4c03-a138-b3ae01c94a3b" alt="">
+                            <img src="https://www.figma.com/api/mcp/asset/a596690a-d9ca-4c03-a138-b3ae01c94a3b" alt="">
+                            <img src="https://www.figma.com/api/mcp/asset/a596690a-d9ca-4c03-a138-b3ae01c94a3b" alt="">
+                            <img src="https://www.figma.com/api/mcp/asset/a596690a-d9ca-4c03-a138-b3ae01c94a3b" alt="">
+                            <img src="https://www.figma.com/api/mcp/asset/a596690a-d9ca-4c03-a138-b3ae01c94a3b" alt="">
+                        </div>
+                        <p class="review-text">"The clean design and attention to detail were exceptional. They truly understood our requirements from the very first consultation call."</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">
+                            <img src="https://www.figma.com/api/mcp/asset/098a5fed-9cec-4b35-870b-c4665d8d230a" alt="">
+                        </div>
+                        <div class="review-info">
+                            <h4>Sarah Jenkins</h4>
+                            <p>Marketing Lead, SolarVibe</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars">
+                            <img src="https://www.figma.com/api/mcp/asset/a596690a-d9ca-4c03-a138-b3ae01c94a3b" alt="">
+                            <img src="https://www.figma.com/api/mcp/asset/a596690a-d9ca-4c03-a138-b3ae01c94a3b" alt="">
+                            <img src="https://www.figma.com/api/mcp/asset/a596690a-d9ca-4c03-a138-b3ae01c94a3b" alt="">
+                            <img src="https://www.figma.com/api/mcp/asset/a596690a-d9ca-4c03-a138-b3ae01c94a3b" alt="">
+                            <img src="https://www.figma.com/api/mcp/asset/a596690a-d9ca-4c03-a138-b3ae01c94a3b" alt="">
+                        </div>
+                        <p class="review-text">"Fast, reliable, and incredibly creative. They didn't just build a website; they built a lead generation tool that works for us 24/7."</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">
+                            <img src="https://www.figma.com/api/mcp/asset/74afb1c8-950e-4cc4-a15c-c841352c3ce8" alt="">
+                        </div>
+                        <div class="review-info">
+                            <h4>David Miller</h4>
+                            <p>Founder, Miller Group</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FREE AUDIT SECTION ============ -->
+    <section class="form-section">
+        <div class="container">
+            <div class="free-audit">
+                <div class="audit-content">
+                    <div class="audit-left">
+                        <h2>Free Website Audit</h2>
+                        <p>Unlock the secrets to why your current site isn't converting. Get a detailed report covering:</p>
+                        <div class="audit-features">
+                            <div class="audit-feature">
+                                <img src="https://www.figma.com/api/mcp/asset/39129e5c-59a1-42d4-9cb1-e9dbdb0c7ab7" alt="">
+                                <span>Website Design</span>
+                            </div>
+                            <div class="audit-feature">
+                                <img src="https://www.figma.com/api/mcp/asset/39129e5c-59a1-42d4-9cb1-e9dbdb0c7ab7" alt="">
+                                <span>Speed & Performance</span>
+                            </div>
+                            <div class="audit-feature">
+                                <img src="https://www.figma.com/api/mcp/asset/39129e5c-59a1-42d4-9cb1-e9dbdb0c7ab7" alt="">
+                                <span>User Experience</span>
+                            </div>
+                            <div class="audit-feature">
+                                <img src="https://www.figma.com/api/mcp/asset/39129e5c-59a1-42d4-9cb1-e9dbdb0c7ab7" alt="">
+                                <span>Lead Conversion</span>
+                            </div>
+                            <div class="audit-feature">
+                                <img src="https://www.figma.com/api/mcp/asset/39129e5c-59a1-42d4-9cb1-e9dbdb0c7ab7" alt="">
+                                <span>Mobile Responsiveness</span>
+                            </div>
+                        </div>
+                        <a href="https://payments.cashfree.com/forms/getaudit" class="btn-audit" target="_blank">Get Free Audit for ₹1</a>
+                    </div>
+                    <div class="audit-right"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FAQ SECTION ============ -->
+    <section class="faq">
+        <div class="container">
+            <div class="faq-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about our process and results.</p>
+            </div>
+            <div class="faq-items">
+                <div class="faq-item active">
+                    <button class="faq-question">
+                        <span>How long does it take?</span>
+                        <div class="faq-toggle">
+                            <img src="https://www.figma.com/api/mcp/asset/a1ec6d84-d560-45bc-b89a-7bd5802888c5" alt="">
+                        </div>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Our typical landing page project takes between 5 to 10 business days from the initial kickoff meeting to final launch, depending on the complexity and scope.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Will it work on mobile?</span>
+                        <div class="faq-toggle">
+                            <img src="https://www.figma.com/api/mcp/asset/a1ec6d84-d560-45bc-b89a-7bd5802888c5" alt="">
+                        </div>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Yes! All our landing pages are fully responsive and optimized for mobile devices. We ensure perfect functionality and aesthetics across all screen sizes.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I request changes?</span>
+                        <div class="faq-toggle">
+                            <img src="https://www.figma.com/api/mcp/asset/a1ec6d84-d560-45bc-b89a-7bd5802888c5" alt="">
+                        </div>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Absolutely! We include multiple rounds of revisions in our standard packages. Your satisfaction is our priority, and we'll work with you until you're completely happy with the result.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>SEO-friendly design?</span>
+                        <div class="faq-toggle">
+                            <img src="https://www.figma.com/api/mcp/asset/a1ec6d84-d560-45bc-b89a-7bd5802888c5" alt="">
+                        </div>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Yes, all our landing pages are built with SEO best practices in mind. We ensure proper semantic HTML, fast loading speeds, mobile responsiveness, and clean code structure.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How can I contact you?</span>
+                        <div class="faq-toggle">
+                            <img src="https://www.figma.com/api/mcp/asset/a1ec6d84-d560-45bc-b89a-7bd5802888c5" alt="">
+                        </div>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            You can reach out to us through the contact form on this page, or email us directly at contact@agency.com. We typically respond within 24 hours.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Configuration
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyuHlbTtMAJ8JkwU2mGw-y5-iXU5gNKUIlKLW8exjoC8KrIbEhoq4n28pUdlS4w-q2RSQ/exec';
+
+        // Form Submission Handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const submitBtn = document.getElementById('submitBtn');
+            const formMessage = document.getElementById('formMessage');
+
+            // Validate inputs
+            if (!name || !email || !phone) {
+                showError('Please fill in all fields');
+                return;
+            }
+
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            // Build URL with query parameters
+            const params = new URLSearchParams({ name, email, phone });
+            const url = SCRIPT_URL + '?' + params.toString();
+
+            // Send form data
+            fetch(url, {
+                method: 'GET',
+                mode: 'no-cors'
+            })
+            .then(() => {
+                // Success - don't check response (opaque)
+                showSuccess('Thank you! Your request has been received. We\'ll contact you shortly.');
+                document.getElementById('leadForm').reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Get Free Quote';
+            })
+            .catch(() => {
+                // Error handling
+                showError('Something went wrong. Please try again.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Get Free Quote';
+            });
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            const formMessage = document.getElementById('formMessage');
+            formMessage.textContent = message;
+            formMessage.className = 'form-message success';
+            formMessage.style.display = 'block';
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 5000);
+        }
+
+        // Show error message
+        function showError(message) {
+            const formMessage = document.getElementById('formMessage');
+            formMessage.textContent = message;
+            formMessage.className = 'form-message error';
+            formMessage.style.display = 'block';
+        }
+
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.closest('.faq-item');
+                const isActive = item.classList.contains('active');
+
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(el => {
+                    el.classList.remove('active');
+                });
+
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll for buttons
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(button => {
+            button.addEventListener('click', (e) => {
+                // Only scroll if not opening external link
+                if (!button.hasAttribute('href')) {
+                    const formSection = document.querySelector('.form-section');
+                    formSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
